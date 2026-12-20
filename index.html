@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karaoke Player</title>
+<meta name="description" content="Mobile karaoke video player. Videos auto-detected from GitHub.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" id="favicon" href="https://github.com/Smile-Wifi.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <button id="burger" aria-label="Menu">☰</button>
+  <img id="logo" alt="logo">
+  <b id="appTitle">Karaoke Player</b>
+  <button id="refresh" aria-label="Rescan GitHub">↻</button>
+</header>
+
+<div id="wrap"><video id="v" playsinline preload="metadata"></video></div>
+<div id="msg">Loading videos from GitHub…</div>
+<div id="title"></div>
+
+<div id="controls">
+  <input id="seek" type="range" min="0" max="1000" value="0">
+  <div class="row">
+    <button id="prev">⏮</button>
+    <button id="play">▶</button>
+    <button id="next">⏭</button>
+    <button id="shuffle">🔀</button>
+    <button id="repeat">🔁</button>
+    <button id="mute">🔊</button>
+    <button id="full">⛶</button>
+  </div>
+  <div class="row small"><span id="cur">0:00</span><span>/</span><span id="dur">0:00</span></div>
+</div>
+
+<div id="scrim"></div>
+<aside id="drawer">
+  <div class="drawer-head"><img id="logo2" alt="logo"><div><h2>Karaoke Player</h2><small id="count"></small></div><button id="close">✕</button></div>
+  <input id="search" placeholder="Search song...">
+  <div id="list"></div>
+  <h3>Settings</h3>
+  <label>GitHub Repo URL<input id="repo" placeholder="https://github.com/owner/repo"></label>
+  <label>Logo URL<input id="logoUrl" placeholder="https://example.com/logo.png"></label>
+  <label>App Title<input id="titleInput" placeholder="Karaoke Player"></label>
+  <button id="save" class="primary">Save &amp; Rescan</button>
+  <button id="reset" class="ghost">Reset to Smile-Wifi/karaoke-auto</button>
+  <p><small>Auto-detect reads the repo via the GitHub API, recurses into subfolders, and plays mp4 / webm / mov / m4v. Push a new video to GitHub, then tap ↻. No code change needed.</small></p>
+</aside>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

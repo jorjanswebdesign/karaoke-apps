@@ -1,0 +1,11 @@
+{
+  "name": "karaoke-player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile karaoke video player, videos auto-detected from GitHub",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve .",
+    "deploy": "vercel --prod"
+  }
+}
